@@ -30,11 +30,12 @@ var _step_acc: float = 0.0
 var _head: Node3D
 var _camera: Camera3D
 var _weapon: Node
+var _rig: Node3D
 
 func _ready() -> void:
     add_to_group("player")
     collision_layer = 2
-    collision_mask = 1
+    collision_mask = 5 # world + enemy
     floor_snap_length = 0.4
     _head = Node3D.new()
     _head.name = "Head"
@@ -51,6 +52,7 @@ func _ready() -> void:
     rig.position = Vector3(0.26, -0.24, -0.58)
     rig.rotation_degrees = Vector3(0, 2.5, 0)
     _camera.add_child(rig)
+    _rig = rig
     _weapon = Node3D.new()
     _weapon.name = "AssaultRifle"
     _weapon.set_script(load("res://scripts/weapons/assault_rifle.gd"))
@@ -142,7 +144,7 @@ func _process(delta: float) -> void:
     _head.rotation.x = _pitch + _recoil_pitch
     var target_fov: float = 50.0 if aiming else 75.0
     _camera.fov = lerpf(_camera.fov, target_fov, 1.0 - exp(-12.0 * delta))
-    var rig: Node3D = _camera.get_node("WeaponRig")
+    var rig: Node3D = _rig
     var target_pos := Vector3(0.26, -0.24, -0.58) if not aiming else Vector3(0.13, -0.185, -0.58)
     rig.position = rig.position.lerp(target_pos, 1.0 - exp(-14.0 * delta))
 

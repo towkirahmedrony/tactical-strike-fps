@@ -43,16 +43,9 @@ var _want_move: bool = false
 func _ready() -> void:
     add_to_group("enemies")
     collision_layer = 4
-    collision_mask = 1
+    collision_mask = 3 # world + player
     floor_snap_length = 0.4
-    var shape := CollisionShape3D.new()
-    var cap := CapsuleShape3D.new()
-    cap.radius = 0.35
-    cap.height = 1.7
-    shape.shape = cap
-    shape.position = Vector3(0, 0.9, 0)
-    shape.name = "Collision"
-    add_child(shape)
+    # Collision shape (capsule) comes from enemy.tscn - do not duplicate it here.
     _visual = Node3D.new()
     _visual.name = "SoldierVisual"
     _visual.set_script(load("res://scripts/enemies/soldier_visual.gd"))
@@ -125,6 +118,8 @@ func _perceive() -> void:
     _can_see = false
     if p == null:
         return
+    if p.has_method("is_alive") and not bool(p.call("is_alive")):
+        return
     var eye: Vector3 = global_position + Vector3(0, 1.55, 0)
     var chest: Vector3 = p.global_position + Vector3(0, 1.35, 0)
     var dist: float = eye.distance_to(chest)
@@ -136,7 +131,7 @@ func _perceive() -> void:
     if not in_cone:
         return
     var query := PhysicsRayQueryParameters3D.create(eye, chest)
-    query.collision_mask = 3
+    query.collision_mask = 7 # world + player + enemies (no seeing through teammates)
     query.exclude = [get_rid()]
     var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
     if hit.is_empty():

@@ -92,6 +92,7 @@ func _set_state(s: int) -> void:
     state_changed.emit(s)
     if s == GameState.WON or s == GameState.LOST:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+        get_tree().paused = true # freeze gameplay behind the end panel (overlay is PROCESS_MODE_ALWAYS)
 
 func pause_game() -> void:
     if state != GameState.PLAYING:
@@ -116,6 +117,10 @@ func restart_game() -> void:
 
 func quit_to_menu() -> void:
     get_tree().paused = false
+    state = GameState.PLAYING
+    player = null
+    _enemies.clear()
+    _total_enemies = 0
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     get_tree().change_scene_to_file(MAIN_SCENE)
 

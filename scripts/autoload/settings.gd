@@ -42,7 +42,7 @@ func apply() -> void:
 func _load() -> void:
     var cfg := ConfigFile.new()
     if cfg.load(SAVE_PATH) == OK:
-        quality = int(cfg.get_value("graphics", "quality", Quality.MEDIUM))
+        quality = clampi(int(cfg.get_value("graphics", "quality", Quality.MEDIUM)), 0, 2)
 
 func _save() -> void:
     var cfg := ConfigFile.new()

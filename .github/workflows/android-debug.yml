@@ -107,7 +107,7 @@ jobs:
           p.write_text(t)
           PY
           ~/godot --headless --editor --quit . || true
-          ES="$HOME/.local/share/godot/editor_settings-${GODOT_DIR_NAME}.tres"
+          ES="$HOME/.config/godot/editor_settings-4.8.tres"
           python3 - "$ES" "$KS" "$ANDROID_HOME" "$JAVA_HOME" <<'PY'
           import pathlib, re, sys
           es, ks, sdk, java = sys.argv[1:5]
@@ -117,7 +117,7 @@ jobs:
               raise SystemExit(0)
           t = p.read_text()
           repl = {
-              "export/android/sdk_path": sdk,
+              "export/android/android_sdk_path": sdk,
               "export/android/java_sdk_path": java,
               "export/android/debug_keystore": ks,
               "export/android/debug_keystore_user": "androiddebugkey",

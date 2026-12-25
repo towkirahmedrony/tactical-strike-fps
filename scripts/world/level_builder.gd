@@ -71,7 +71,7 @@ func _build_sky_and_lights() -> void:
     env.fog_light_color = Color(0.76, 0.73, 0.64)
     env.fog_density = 0.0035
     env.fog_sky_affect = 0.25
-    env.glow_enabled = false
+    env.glow_enabled = Settings.quality == 2 # HIGH preset, applied at build time
     we.environment = env
     add_child(we)
     var sun := DirectionalLight3D.new()
