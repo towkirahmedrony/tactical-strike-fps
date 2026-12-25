@@ -101,6 +101,20 @@ Notes:
   no Gradle/AGP download. Turn it on only for custom native code or plugins.
 - Headless export does not create folders: the workflow makes `build/apk/` before exporting.
 
+### Release APK (signed, GitHub Release)
+
+Push a version tag to build the signed release APK and publish a GitHub Release with it attached:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The release workflow (`.github/workflows/android-release.yml`) decodes the release keystore from the
+`RELEASE_KEYSTORE_B64` repository secret (with `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and
+`RELEASE_KEY_PASSWORD`), exports with `--export-release`, and attaches
+`tactical-strike-<version>-release.apk` to the GitHub Release. Never commit the keystore or its passwords.
+Keep a backup of the keystore outside GitHub: every future update must be signed with the same key.
+
 ## Performance choices (mid-range Android target: 30 FPS floor, 60 FPS goal)
 
 - Mobile renderer, ETC2/ASTC texture compression, shared materials, baked-look daytime lighting with one shadow-casting sun.
